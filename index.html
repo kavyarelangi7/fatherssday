@@ -1,0 +1,281 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Father's Day ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+color:white;
+overflow:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+width:100%;
+padding:20px;
+text-align:center;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+h1{
+font-size:2rem;
+margin-bottom:20px;
+}
+
+button{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:#ffd700;
+font-size:17px;
+font-weight:bold;
+cursor:pointer;
+margin-top:20px;
+}
+
+.photo{
+width:90%;
+max-width:320px;
+height:380px;
+object-fit:cover;
+border-radius:20px;
+box-shadow:0 0 25px rgba(255,255,255,.2);
+margin-bottom:20px;
+}
+
+.message{
+font-size:17px;
+line-height:1.7;
+max-width:350px;
+}
+
+.envelope{
+font-size:110px;
+animation:float 2s infinite;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.cake{
+font-size:160px;
+cursor:pointer;
+transition:.3s;
+}
+
+.cake:hover{
+transform:scale(1.05);
+}
+
+#final{
+background:linear-gradient(135deg,#526cae,#ad6b5f);
+}
+
+.celebrate{
+font-size:32px;
+font-weight:bold;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+to{
+transform:scale(1.08);
+}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(720deg);
+}
+}
+
+</style>
+</head>
+<body>
+
+<audio id="song" loop>
+<source src="song.mp3" type="audio/mp3">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="p1">
+
+<div class="envelope">💌</div>
+
+<h1>A Special Letter For Dad</h1>
+
+<button onclick="openLetter()">
+Open Letter ❤️
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="p2">
+
+<h1>Happy Father's Day ❤️</h1>
+
+<img src="dad1.jpg" class="photo">
+
+<div class="message">
+Dear Dad,
+
+Thank you for always supporting me and believing in me.
+You are my greatest strength and inspiration.
+</div>
+
+<button onclick="next(2,3)">
+Next ➜
+</button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="p3">
+
+<img src="dad2.jpg" class="photo">
+
+<div class="message">
+Your sacrifices, love and care mean the world to me.
+
+I am grateful every day to have a father like you.
+</div>
+
+<button onclick="next(3,4)">
+Next ➜
+</button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="p4">
+
+<img src="dad3.jpg" class="photo">
+
+<div class="message">
+Thank you for being my hero,
+my guide and my best supporter.
+
+Love you forever Daddy ❤️
+</div>
+
+<button onclick="next(4,5)">
+Surprise 🎁
+</button>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="p5">
+
+<h1>Tap The Cake 🎂</h1>
+
+<div class="cake" onclick="cutCake()">
+🎂
+</div>
+
+</div>
+
+<!-- PAGE 6 -->
+
+<div class="page" id="final">
+
+<div class="celebrate">
+🎉 HAPPY FATHER'S DAY DADDY ❤️
+</div>
+
+<br>
+
+<h2>Thank You For Everything ❤️</h2>
+
+</div>
+
+<script>
+
+function openLetter(){
+
+document.getElementById("p1").classList.remove("active");
+document.getElementById("p2").classList.add("active");
+
+document.getElementById("song").play();
+
+}
+
+function next(from,to){
+
+document.getElementById("p"+from).classList.remove("active");
+document.getElementById("p"+to).classList.add("active");
+
+}
+
+function cutCake(){
+
+document.getElementById("p5").classList.remove("active");
+document.getElementById("final").classList.add("active");
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<150;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background=
+`hsl(${Math.random()*360},100%,50%)`;
+
+c.style.animationDuration=
+(Math.random()*3+2)+"s";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
